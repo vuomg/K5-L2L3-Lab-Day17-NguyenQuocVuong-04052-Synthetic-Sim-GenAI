@@ -1,7 +1,25 @@
 # Ảnh sinh bằng AI
 
-- Model / công cụ:
-- Prompt (ghi các prompt đã dùng):
-- Số ảnh sinh ra:            Số ảnh giữ lại:
+- Model / công cụ: Stable Diffusion XL base 1.0 (`stabilityai/stable-diffusion-xl-base-1.0`, diffusers, Google Colab T4), 1344×768, 30 steps, license CreativeML Open RAIL++-M. Box sơ bộ bằng Faster R-CNN ResNet50-FPN v2 (COCO) của torchvision, sau đó rà và sửa tay.
+- Prompt (ghi các prompt đã dùng; seed = nhóm × 1000 + số thứ tự ảnh):
+  - G1 (g1_01 đến g1_06, CFG 6.0, negative A): `dashcam photo, view from a car windshield on the road, realistic, candid, Vietnamese residential street, small child stepping out from behind a parked bus, daytime`
+  - G2 (g2_01 đến g2_06, CFG 6.0, negative A): `dashcam photo, view from a car windshield on the road, realistic, candid, Hanoi street at night, heavy rain, pedestrian with raincoat on a crosswalk, wet road reflections, cars`
+  - G3 (g3_01 đến g3_06, CFG 6.0, negative A): `dashcam photo, view from a car windshield on the road, realistic, candid, narrow Vietnamese alley, parked cars, several people walking, daytime`
+  - G4 (g4_01 đến g4_06, CFG 6.0, negative A): `dashcam photo, view from a car windshield on the road, realistic, candid, Vietnamese road in dense fog, bus and cars ahead, person standing on the roadside`
+  - G5 (g5_01 đến g5_06, CFG 6.0, negative A): `dashcam photo, view from a car windshield on the road, realistic, candid, crowded Vietnamese city street at rush hour, buses, cars, motorbikes, pedestrians`
+  - G1 (g1_07 đến g1_14, CFG 7.0, negative B): `a small child running into the road from behind a large parked bus close ahead, Vietnam residential street, dashcam photo, daytime`
+  - G2 (g2_07 đến g2_14, CFG 7.0, negative B): `a pedestrian in a raincoat walking across a crosswalk right in front of the camera, Hanoi street at night, heavy rain, dashcam photo`
+  - G4 (g4_07 đến g4_14, CFG 7.0, negative B): `a large bus and a car close ahead, a person standing on the roadside, dense fog, Vietnam road, dashcam photo`
+  - Negative A: `cartoon, painting, 3d render, cgi, deformed people, extra limbs, distorted vehicle, aerial view, close-up portrait, text, watermark, blurry`
+  - Negative B: `car interior, dashboard, steering wheel, rearview mirror, empty road, cartoon, painting, 3d render, deformed people, extra limbs, distorted vehicle, aerial view, text, watermark, blurry`
+- Số ảnh sinh ra: 54 (đợt 1: 30; đợt 2 sinh bù G1, G2, G4: 24)            Số ảnh giữ lại: 23 (G1: 5, G2: 5, G3: 4, G4: 5, G5: 4)
 - Lỗi thường gặp ở ảnh AI:
+  - Không bám đúng prompt: đợt 1 nhiều ảnh G1 thiếu trẻ em, G2 thiếu người băng qua, G4 thiếu xe buýt và người.
+  - "dashcam" hay sinh ra nội thất xe (vô lăng, gương, tay người); `g1_05` đặt trẻ em ngay trong xe.
+  - Chữ trên biển hiệu, biển số, bảng tuyến xe buýt vô nghĩa hoặc không phải tiếng Việt.
+  - G1: xe buýt thường đang chạy, trẻ chạy trước đầu xe chứ không ló ra từ sau xe buýt đang đỗ.
+  - G2: người mặc áo mưa vàng lặp lại nhiều ảnh, một số đi dọc đường thay vì băng ngang.
+  - G3 ra đường phố hơn là ngõ hẹp; G5 góc nhìn cao hơn camera gắn trên xe, xe ở xa bị dính và méo.
 - So với ảnh CARLA, ảnh AI hơn gì và kém gì:
+  - Hơn: bối cảnh, thời tiết, ngoại hình người và loại xe đa dạng hơn; mưa, sương, mật độ đông và không khí đường phố Đông Nam Á rõ hơn.
+  - Kém: không có nhãn, mask hay visibility tự động; không điều khiển được khoảng cách, góc camera, quan hệ che khuất; phải lọc nhiều và gán box tay; giao thông và biển báo không hẳn đúng với Việt Nam.
